@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t-shirt promotion</title>
+
+    <!-- ICON CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url('pices/t2.jpg') no-repeat center center/cover;
+            color: rgb(194, 179, 179);
+        }
+
+        /* Navbar */
+        nav {
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: black;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        nav h2 {
+            font-size: 24px;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            color: #ddd;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            padding-top: 120px;
+        }
+
+        .left img {
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        .right {
+            max-width: 100%;
+            padding-right: 7%;
+        }
+
+        .sale-tag {
+            background: #000;
+            padding: 20px;
+            border-radius: 50%;
+            text-align: center;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .topic {
+            color: white;
+            margin-bottom: 8%;
+        }
+
+        .btn {
+            background: white;
+            color: black;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* ICON BAR */
+        .icon-box {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon-box i {
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon-box i:hover {
+            transform: scale(1.2);
+            color: #eee;
+        }
+
+        /* MOBILE VIEW */
+        @media (max-width: 768px) {
+            body {
+                background: url('pices/2.jpeg') no-repeat center center/cover;
+                color: rgb(194, 179, 179);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 30px;
+                padding-left: 15%;
+            }
+
+            nav {
+                padding: 6px 0px;
+            }
+
+            nav ul {
+                gap: 14px;
+                padding-right: 10px;
+
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .left img {
+                width: 20%;
+                padding-top: 20px;
+                border-radius: 0px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .topic p {
+                font-size: 12px;
+            }
+
+            nav h2 {
+                font-size: 20px;
+                padding-left: 15px;
+            }
+
+            .sale-tag {
+                margin: auto;
+                margin-bottom: 20px;
+            }
+
+            .icon-box {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>$HABU</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+
+        <div class="left">
+            <img src="pices/t1.webp" alt="">
+        </div>
+
+        <div class="right">
+
+            <div class="topic">
+                <h1>T-SHIRT SALE</h1>
+                <p>Premium stylish T-shirts with the best price. Limited offer — grab now!</p>
+            </div>
+
+            <div class="sale-tag">
+                <p>UP TO <br> 40% <br> OFF</p>
+            </div>
+
+            <a href="product.html" class="btn">SHOP NOW</a>
+
+            <!-- SOCIAL ICONS -->
+            <div class="icon-box">
+                <i class="fab fa-instagram" onclick="openInsta()"></i>
+                <i class="fab fa-whatsapp" onclick="openWhatsApp()"></i>
+                <i class="fa-solid fa-phone" onclick="makeCall()"></i>
+                <i class="fa-solid fa-envelope" onclick="sendEmail()"></i>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script>
+        function isMobile() {
+            return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        }
+
+        function openInsta() {
+            if (isMobile()) {
+                // Mobile App
+                window.location.href = "instagram://user?username=smile_shabu36";
+                setTimeout(() => {
+                    window.location.href = "https://www.instagram.com/smile_shabu36";
+                }, 800);
+            } else {
+                // Laptop Website
+                window.open("https://www.instagram.com/smile_shabu36", "_blank");
+            }
+        }
+
+        function openWhatsApp() {
+            if (isMobile()) {
+                // Mobile App
+                window.location.href = "whatsapp://send?phone=918248557537&text=Hello!";
+                setTimeout(() => {
+                    window.location.href = "https://wa.me/918248557537?text=Hello!";
+                }, 800);
+            } else {
+                // Laptop Web WhatsApp
+                window.open("https://wa.me/918248557537?text=Hello shabu!", "_blank");
+            }
+        }
+
+        function makeCall() {
+            window.location.href = "tel:8248557537";
+        }
+
+        function sendEmail() {
+            if (isMobile()) {
+                // Mobile Email App
+                window.location.href = "mailto:shabazismail4@gmail.com";
+            }
+            // Laptop Gmail
+            window.open("https://mail.google.com/mail/?view=cm&fs=1&to=shabazismail4@gmail.com", "_blank");
+        }
+    </script>
+</body>
+
+</html>
